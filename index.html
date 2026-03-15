@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Tech Vortex Event</title>
-    <link rel="stylesheet" href="styles.css?v=3">
+    <link rel="stylesheet" href="styles.css?v=5">
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
@@ -42,7 +42,7 @@
             <div class="cards-grid">
                 <!-- 1. Project Expo -->
                 <div class="event-card"
-                    onclick="openModal('Project Expo', 'photo/projecr expo.png', 'Team: 2 - 4', '₹200', '1st & 2nd Prize')">
+                    onclick="openModal('Project Expo', 'photo/projecr expo.png', 'Team: 2 - 4', '₹200', '1st & 2nd Prize', 'https://docs.google.com/forms/d/e/1FAIpQLSdAQQSwIWL8FPUqW5oebUgk9p7inNR8KREDGN0--r2xgsJiVQ/viewform?usp=dialog')">
                     <img src="photo/projecr expo.png" alt="Project Expo" class="card-img">
                     <div class="card-content">
                         <h3>Project Expo</h3>
@@ -62,7 +62,7 @@
 
                 <!-- 2. Circuit Doctor -->
                 <div class="event-card"
-                    onclick="openModal('Circuit Doctor', 'photo/circuit doctor.png', 'Team: 2 - 4', '₹100', '1st & 2nd Prize')">
+                    onclick="openModal('Circuit Doctor', 'photo/circuit doctor.png', 'Team: 2 - 4', '₹100', '1st & 2nd Prize', 'https://docs.google.com/forms/d/e/1FAIpQLSdNQlwrAyJkU-UvOF6y4EG_HzRiO6-tE7tQw-KR0AS0tOSt4w/viewform?usp=publish-editor')">
                     <img src="photo/circuit doctor.png" alt="Circuit Doctor" class="card-img">
                     <div class="card-content">
                         <h3>Circuit Doctor</h3>
@@ -82,12 +82,12 @@
 
                 <!-- 3. E-sports -->
                 <div class="event-card"
-                    onclick="openModal('E-Sports (PUBG/FreeFire)', 'photo/pubg.jpg', 'Team: 4 strictly', '₹200', '1st & 2nd Prize')">
+                    onclick="openModal('E-Sports (PUBG/FreeFire)', 'photo/pubg.jpg', 'Team: 4 Max', '₹200', '1st & 2nd Prize', 'https://docs.google.com/forms/d/1CLxL6177cdzoiCcDyLEvP3ZqPcKygCp9SXPztoL9ZZw/viewform')">
                     <img src="photo/pubg.jpg" alt="E-Sports" class="card-img">
                     <div class="card-content">
                         <h3>E-Sports (PUBG/FreeFire)</h3>
                         <div class="card-details">
-                            <p><i class="fa-solid fa-users"></i> Team: 4 strictly</p>
+                            <p><i class="fa-solid fa-users"></i> Team: 4 Max</p>
                             <p><i class="fa-solid fa-indian-rupee-sign"></i> Entry: ₹200</p>
                         </div>
                         <div class="prizes">
@@ -102,7 +102,7 @@
 
                 <!-- 4. Blackbox -->
                 <div class="event-card"
-                    onclick="openModal('Blackbox', 'photo/blackbox.png', 'Team: 2 - 4', '₹100', '1st & 2nd Prize')">
+                    onclick="openModal('Blackbox', 'photo/blackbox.png', 'Team: 2 - 4', '₹100', '1st & 2nd Prize', 'https://docs.google.com/forms/d/e/1FAIpQLSd0mvKRwJu48HYOqry1QVX67EJPsrpQQ4hRr4uYUenVHwupqg/viewform?usp=dialog')">
                     <img src="photo/blackbox.png" alt="Blackbox" class="card-img">
                     <div class="card-content">
                         <h3>Blackbox</h3>
@@ -123,7 +123,7 @@
 
                 <!-- 5. Cadence Workshop -->
                 <div class="event-card"
-                    onclick="openModal('Cadence Workshop', 'photo/cadence.png', 'Individual', '₹50', 'Exclusive Certificate')">
+                    onclick="openModal('Cadence Workshop', 'photo/cadence.png', 'Individual', '₹50', 'Exclusive Certificate', 'https://docs.google.com/forms/d/e/1FAIpQLSdN8DvpVqdfFHE6TvyjMOZ5U5fFO_qXaE2dA4S8E4rgwNsyCQ/viewform?usp=publish-editor')">
                     <img src="photo/cadence.png" alt="Cadence Workshop" class="card-img">
                     <div class="card-content">
                         <h3>Cadence Workshop</h3>
@@ -142,16 +142,35 @@
 
                 <!-- 6. Fun Games -->
                 <div class="event-card"
-                    onclick="openModal('Fun Games', 'photo/fun games.png', 'Open to All', '₹50', 'Exciting Stalls & Fun')">
+                    onclick="openModal('Fun Games', 'photo/fun games.png', 'Open to All', 'None', 'Exciting Stalls & Fun', '#')">
                     <img src="photo/fun games.png" alt="Fun Games" class="card-img">
                     <div class="card-content">
                         <h3>Fun Games</h3>
                         <p class="sub-desc">2 Exciting Stalls</p>
                         <div class="card-details">
                             <p><i class="fa-solid fa-gamepad"></i> Open to All</p>
-                            <p><i class="fa-solid fa-indian-rupee-sign"></i> Entry: ₹50</p>
+                            <!-- <p><i class="fa-solid fa-indian-rupee-sign"></i> Entry: ₹50</p> -->
                         </div>
                         <div class="click-hint" style="margin-top: 15px;">
+                            <span>Click to View <i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                    </div>
+                </div>
+                <!-- 7. Mystery Box -->
+                <div class="event-card"
+                    onclick="openModal('Mystery Box', 'photo/mystery_box.png', 'Team: 2 - 4', '₹100', 'Surprise Prizes', 'https://docs.google.com/forms/d/e/1FAIpQLSdzlV9H2HX7Fhg3WcDOTVkp7G34c29XS4YW8WZSn-oo2TTG0A/viewform?usp=publish-editor')">
+                    <img src="photo/mystery_box.png" alt="Mystery Box" class="card-img">
+                    <div class="card-content">
+                        <h3>Mystery Box</h3>
+                        <p class="sub-desc">Secret Challenge</p>
+                        <div class="card-details">
+                            <p><i class="fa-solid fa-users"></i> Team: 2 - 4</p>
+                            <p><i class="fa-solid fa-indian-rupee-sign"></i> Entry: ₹100</p>
+                        </div>
+                        <div class="prizes">
+                            <span class="badge prize-1">Surprise Prizes</span>
+                        </div>
+                        <div class="click-hint">
                             <span>Click to View <i class="fa-solid fa-arrow-right"></i></span>
                         </div>
                     </div>
@@ -213,9 +232,9 @@
                 </a>
                 <div class="coordinators"
                     style="color: var(--text-muted); font-size: 0.95rem; text-align: center; display: flex; flex-direction: column; gap: 8px;">
-                    <p><i class="fa-solid fa-phone" style="color: var(--neon-cyan)"></i> Coordinator 1: <strong
-                            style="color: #fff">98660 90968</strong></p>
-                    <p><i class="fa-solid fa-phone" style="color: var(--neon-cyan)"></i> Coordinator 2: <strong
+                    <p><i class="fa-solid fa-phone" style="color: var(--neon-cyan)"></i> Samrudhi: <strong
+                            style="color: #fff">98660 90968 </strong></p>
+                    <p><i class="fa-solid fa-phone" style="color: var(--neon-cyan)"></i> Sathwik: <strong
                             style="color: #fff">99488 22470</strong></p>
                 </div>
             </div>
@@ -226,7 +245,7 @@
 
     <!-- Event Modal -->
     <div id="eventModal" class="modal-overlay">
-        <div class="modal-content glass-panel">
+        <div class="modal-content glass-panel" data-lenis-prevent>
             <span class="close-btn" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></span>
 
             <img id="modal-img" src="" alt="Event Image" class="modal-hero-img">
@@ -251,20 +270,17 @@
 
 
                 <div class="payment-section">
-                    <h3><i class="fa-solid fa-qrcode"></i> Scan to Register & Pay</h3>
+                    <h3><i class="fa-solid fa-link"></i> Secure Your Spot</h3>
 
-                    <div class="qr-payment-box">
-                        <!-- We will put the specific Google Form QR here -->
-                        <div class="qr-placeholder-small">
-                            AWAITING<br>QR CODE
-
-                        </div>
+                    <div class="register-action-box">
+                        <button id="modal-register-btn" class="cyber-button glow-hover">Register Here</button>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
     <script src="script.js"></script>

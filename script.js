@@ -131,6 +131,30 @@ revealElements.forEach(el => revealObserver.observe(el));
 // Initialize GSAP ScrollTrigger
 gsap.registerPlugin(ScrollTrigger);
 
+// Initialize Lenis for Smooth Scrolling
+const lenis = new Lenis({
+    duration: 1.2,
+    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // https://www.desmos.com/calculator/brs54l4xou
+    direction: 'vertical',
+    gestureDirection: 'vertical',
+    smooth: true,
+    mouseMultiplier: 1,
+    smoothTouch: false,
+    touchMultiplier: 2,
+    infinite: false,
+});
+
+// Update ScrollTrigger on Lenis scroll
+lenis.on('scroll', ScrollTrigger.update);
+
+// Add Lenis's requestAnimationFrame (raf) to GSAP's ticker
+gsap.ticker.add((time) => {
+    lenis.raf(time * 1000); // GSAP's time is in seconds, Lenis expects milliseconds
+});
+
+// Disable GSAP's lag smoothing to prevent conflicts with Lenis
+gsap.ticker.lagSmoothing(0);
+
 // Beautiful GSAP Staggered Card Reveal Animation
 gsap.from(".event-card", {
     scrollTrigger: {
@@ -152,22 +176,48 @@ gsap.from(".event-card", {
 const modal = document.getElementById('eventModal');
 const modalOverlay = document.querySelector('.modal-overlay');
 
-function openModal(title, imageSrc, teamText, feeText, prizeText) {
+function openModal(title, imageSrc, teamText, feeText, prizeText, registerLink) {
     // Populate Data
     document.getElementById('modal-title').innerText = title;
     document.getElementById('modal-img').src = imageSrc;
     document.getElementById('modal-team').innerText = teamText;
-    document.getElementById('modal-fee').innerText = feeText;
     document.getElementById('modal-prizes').innerText = prizeText;
+    
+    // Conditionally Hide Entry Fee Row
+    const feeElem = document.getElementById('modal-fee');
+    if (!feeText || feeText.toLowerCase() === 'none') {
+        feeElem.parentElement.style.display = 'none';
+    } else {
+        feeElem.parentElement.style.display = 'flex';
+        feeElem.innerText = feeText;
+    }
+    
+    // Setup Action Link
+    const registerBtn = document.getElementById('modal-register-btn');
+    if (registerLink && registerLink !== '#') {
+        registerBtn.onclick = () => window.open(registerLink, '_blank');
+        registerBtn.style.display = 'inline-block';
+        registerBtn.innerText = 'Register Here';
+        registerBtn.style.cursor = 'pointer';
+        registerBtn.style.opacity = '1';
+    } else {
+        registerBtn.style.display = 'inline-block';
+        registerBtn.innerText = 'Spot Registration';
+        registerBtn.onclick = null;
+        registerBtn.style.cursor = 'default';
+        registerBtn.style.opacity = '1';
+    }
 
     // Open Modal
     modal.classList.add('open');
     document.body.style.overflow = 'hidden'; // Prevent background scrolling
+    if (typeof lenis !== 'undefined') lenis.stop(); // Stop Lenis scroll hijacking
 }
 
 function closeModal() {
     modal.classList.remove('open');
     document.body.style.overflow = 'auto'; // Restore scrolling
+    if (typeof lenis !== 'undefined') lenis.start(); // Resume Lenis scroll
 }
 
 // Close when clicking outside the modal content
@@ -177,10 +227,7 @@ window.onclick = function (event) {
     }
 }
 
-function openGoogleForm() {
-    // Replace this URL with the actual Google Form link later
-    window.open('https://docs.google.com/forms/d/e/1FAIpQLSc.../viewform', '_blank');
-}
+
 
 const button = document.querySelector('.cyber-button');
 if (button) {
