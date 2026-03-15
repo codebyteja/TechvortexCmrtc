@@ -17,7 +17,8 @@
 
 html,
 body {
-    width: 100vw;
+    width: 100%;
+    max-width: 100%;
     overflow-x: hidden;
     position: relative;
     font-family: 'Outfit', sans-serif;
@@ -44,7 +45,7 @@ body {
     position: fixed;
     top: 0;
     left: 0;
-    width: 100vw;
+    width: 100%;
     height: 100vh;
     z-index: -3;
     /* Placed exactly at the back */
@@ -54,7 +55,7 @@ body {
     position: fixed;
     top: 0;
     left: 0;
-    width: 100vw;
+    width: 100%;
     height: 100vh;
     z-index: -2;
     /* Above canvas, below glass overlay */
@@ -72,7 +73,7 @@ body {
     position: fixed;
     top: 0;
     left: 0;
-    width: 100vw;
+    width: 100%;
     height: 100vh;
     background: radial-gradient(circle at center, transparent 0%, rgba(5, 5, 16, 0.85) 100%);
     z-index: -1;
